@@ -24,8 +24,8 @@ python -m pip install -r requirements.txt
 jupyter notebook mnist_baseline.ipynb
 ```
 
-Run the cells in order. The first run may download MNIST. Random initialization and dropout can change the final accuracy.
+Run the cells in order. Compare the validation curves before reviewing the held-out test scores. The first run may download MNIST. Random initialization and dropout can change the final accuracy.
 
-## Scope
+## Interpreting the result
 
-This is a small comparison of two dense networks. Flattening the inputs discards the image layout, so a useful follow-up would be to compare these results with a convolutional model.
+This is a small comparison of two dense networks. The dense layers do not explicitly model spatial relationships between neighboring pixels, so a useful follow-up would be to compare these results with a convolutional model.
