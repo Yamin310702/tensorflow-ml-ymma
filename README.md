@@ -1,53 +1,31 @@
-# TensorFlow MNIST Classifier (Baseline + Regularization)
+# Handwritten digit recognition with TensorFlow
 
-## Goal
-Train a neural network on MNIST and reduce overfitting using Dropout.
+I trained two dense networks on 60,000 MNIST images to see how dropout affected errors on the 10,000 test digits. The second network misclassified 43 fewer digits in this run.
 
-## Dataset
-- MNIST handwritten digits
-- 60,000 training images
-- 10,000 test images
+[Open the notebook](mnist_baseline.ipynb) · [Dependencies](requirements.txt)
 
-## Models
-### Baseline Model
-- Input → Flatten
-- Dense(128, ReLU)
-- Dense(10, Softmax)
+| Network | Test accuracy | Errors |
+| --- | ---: | ---: |
+| Dense baseline | 96.95% | 305 |
+| Dense network with 30% dropout | 97.38% | 262 |
 
-### Improved Model
-- Input → Flatten
-- Dense(128, ReLU)
-- Dropout(0.3)
-- Dense(10, Softmax)
+Both networks flatten each image, pass it through 128 ReLU units and use a ten-class softmax output. The second network adds dropout after the hidden layer.
 
-## Results
-- Baseline test accuracy: **0.9695000052452087**
-- Improved test accuracy: **0.973800003528595**
+![Validation accuracy for the baseline and dropout runs](mnist_compare_val_acc.png)
 
-## Training Curves
-### Baseline
-![Baseline Training Curve](mnist_baseline_acc.png)
+[Baseline training curve](mnist_baseline_acc.png)
 
-### Baseline vs Dropout
-![Validation Accuracy Comparison](mnist_compare_val_acc.png)
+## Run the notebook
 
-## What I Learned
-- How to build and train models using TensorFlow/Keras
-- How to diagnose overfitting using train/validation curves
-- How regularization (Dropout) improves generalization
-- How to save trained models for reuse
+Use a virtual environment with a Python version compatible with the listed TensorFlow dependencies. From the repository root, run
 
-## How to Run
 ```bash
-pip install -r requirements.txt
-jupyter notebook
+python -m pip install -r requirements.txt
+jupyter notebook mnist_baseline.ipynb
+```
 
-## Limitations
-- The current models use fully connected (dense) layers and do not explicitly leverage the spatial structure of image data.
-- Convolutional Neural Networks (CNNs), which are better suited for image tasks, would likely achieve higher accuracy.
-- Hyperparameter tuning was limited to basic experimentation; more systematic approaches could further improve performance.
+Run the cells in order. The first run may download MNIST. Random initialization and dropout can change the final accuracy.
 
-## Future Work
-- Implement convolutional neural networks (CNNs) to better capture spatial features.
-- Apply data augmentation techniques to improve robustness.
-- Perform structured hyperparameter optimization and compare additional regularization methods.
+## Scope
+
+This is a small comparison of two dense networks. Flattening the inputs discards the image layout, so a useful follow-up would be to compare these results with a convolutional model.
